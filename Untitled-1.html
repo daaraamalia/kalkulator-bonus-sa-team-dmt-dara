@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<h2>Kalkulator Bonus SA</h2>
+<hr class="title">
+
+
+<style>
+body{
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg,#8e0e00,#1f1c18);
+  padding:20px;
+  min-height:100vh;
+}
+
+.card{
+  max-width:500px;
+  margin:auto;
+  background:#fff;
+  padding:25px;
+  border-radius:14px;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+h2{
+  text-align:center;
+  color:#c62828;
+  letter-spacing:1px;
+  margin-bottom:5px;
+}
+
+hr.title{
+  border:none;
+  height:3px;
+  background:#c62828;
+  width:80px;
+  margin:10px auto 20px;
+  border-radius:5px;
+}
+
+label{
+  font-weight:600;
+  margin-top:12px;
+  display:block;
+  color:#333;
+}
+
+input,select{
+  width:100%;
+  padding:11px;
+  margin-top:6px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:14px;
+}
+
+input:focus,select:focus{
+  outline:none;
+  border-color:#c62828;
+}
+
+button{
+  background:linear-gradient(135deg,#c62828,#8e0000);
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-size:17px;
+  padding:12px;
+  margin-top:18px;
+  font-weight:bold;
+}
+
+button:active{
+  transform:scale(.98);
+}
+
+.result{
+  margin-top:25px;
+  background:#f9f9f9;
+  padding:18px;
+  border-radius:12px;
+  border-left:6px solid #c62828;
+}
+
+.total{
+  font-size:18px;
+  font-weight:bold;
+  color:#c62828;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+<h2>Kalkulator Bonus SA</h2>
+
+<label>Nama</label>
+<select id="nama">
+<option value="">-- Pilih Nama --</option>
+<option>Alam Kurnia</option>
+<option>Alif Fadillah Harahap</option>
+<option>Bambang Hermanto</option>
+<option>Dava Azmy Muzaky</option>
+<option>Ega Angga Resta</option>
+<option>Jassen Marvel Wijaya</option>
+<option>Michelle Novelia Stefhany</option>
+<option>Muhammad Farlan Alfariza</option>
+<option>Muhammad Rifa</option>
+<option>Ni Kadek Intan Ardani</option>
+<option>Rahmat Akbar</option>
+<option>Winny Febiyani</option>
+</select>
+
+<label>Level IS</label>
+<select id="is">
+<option value="138000">IS 1</option>
+<option value="158000">IS 2</option>
+<option value="178000">IS 3</option>
+<option value="198000">IS 4</option>
+</select>
+
+<label>Jumlah Hari Masuk</label>
+<input type="number" id="hari">
+
+<label>Total Volume (JUTA)</label>
+<input type="number" id="volume">
+
+<label>NOS FEL (Baru)</label>
+<input type="number" id="felBaru">
+
+<label>NOS FEL (Lainnya)</label>
+<input type="number" id="felLain">
+
+<label>NOS Non-FEL (Baru)</label>
+<input type="number" id="nonFelBaru">
+
+<label>NOS Non-FEL (Lainnya)</label>
+<input type="number" id="nonFelLain">
+
+<label>NL</label>
+<select id="nl">
+<option value="0">NL 1 (0%)</option>
+<option value="0.10">NL 2 (10%)</option>
+<option value="0.10">NL 3 (20%)</option>
+<option value="0.30">NL 4 (30%)</option>
+</select>
+
+<button onclick="hitung()">Hitung</button>
+
+<div id="hasil" class="result" style="display:none"></div>
+</div>
+
+<script>
+// KODE AKSES (DDMMYY)
+const akses={
+"Jassen Marvel Wijaya":"080107",
+"Ni Kadek Intan Ardani":"140305",
+"Bambang Hermanto":"060298",
+"Dava Azmy Muzaky":"200103",
+"Muhammad Farlan Alfariza":"240503",
+"Alam Kurnia":"140805",
+"Winny Febiyani":"240207",
+"Michelle Novelia Stefhany":"061105",
+"Alif Fadillah Harahap":"090401",
+"Rahmat Akbar":"071098",
+"Ega Angga Resta":"030906",
+"Muhammad Rifa":"301104"
+};
+
+function hitung(){
+let nama=document.getElementById("nama").value;
+if(!nama){
+alert("Pilih nama dulu!");
+return;
+}
+
+// 🔐 POPUP KODE AKSES
+let kode=prompt("Masukkan kode akses (DDMMYY):");
+if(kode!==akses[nama]){
+alert("Kode akses salah!");
+return;
+}
+
+// DATA
+let isRate=+document.getElementById("is").value;
+let hari=+document.getElementById("hari").value;
+let volume=+document.getElementById("volume").value;
+
+// SLAB (JUTA)
+let slab="No Color";
+if(volume>=120&&volume<=199)slab="Red";
+else if(volume>=200000000&&volume<=299000000)slab="Yellow";
+else if(volume>=300000000&&volume<=399000000)slab="Green";
+else if(volume>=400000000&&volume<=499000000)slab="Black";
+else if(volume>=500000000)slab="Platinum";
+
+// RATE BONUS
+const r={
+"No Color":{fb:0,fl:0,nb:0,nl:0},
+"Red":{fb:149500,fl:63250,nb:115000,nl:46000},
+"Yellow":{fb:162500,fl:68750,nb:125000,nl:50000},
+"Green":{fb:195000,fl:82500,nb:150000,nl:60000},
+"Black":{fb:208000,fl:88000,nb:160000,nl:64000},
+"Platinum":{fb:240500,fl:101750,nb:185000,nl:74000}
+};
+
+let bonus=
+(+felBaru.value||0)*r[slab].fb+
+(+felLain.value||0)*r[slab].fl+
+(+nonFelBaru.value||0)*r[slab].nb+
+(+nonFelLain.value||0)*r[slab].nl;
+
+let gajiIS=isRate*hari;
+let pot=bonus*+document.getElementById("nl").value;
+let total=gajiIS+bonus-pot;
+
+hasil.style.display="block";
+hasil.innerHTML=`
+<b>Nama:</b> ${nama}<br>
+<b>SLAB:</b> ${slab}<br>
+<b>Gaji IS:</b> Rp ${gajiIS.toLocaleString("id-ID")}<br>
+<b>Bonus:</b> Rp ${bonus.toLocaleString("id-ID")}<br>
+<b>Potongan NL:</b> Rp ${pot.toLocaleString("id-ID")}<hr>
+<b>TOTAL TERIMA:</b> Rp ${total.toLocaleString("id-ID")}
+`;
+}
+</script>
+</body>
+</html>
